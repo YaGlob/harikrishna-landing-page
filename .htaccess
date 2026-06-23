@@ -1,0 +1,6 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    RewriteRule ^cardiologist-in-chennai/$ cardiologist-in-chennai [R=301,L]
+    RewriteRule ^cardiologist-in-chennai/?$ index.php [L]
+</IfModule>

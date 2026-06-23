@@ -1,0 +1,4 @@
+PHPMailer autoload file missing. Run: composer require phpmailer/phpmailer
+PHPMailer autoload file missing. Run: composer require phpmailer/phpmailer
+SMTP credentials are missing or invalid in contact-mail.php.
+[2026-06-18 11:40:11] SMTP error: SMTP Error: Could not authenticate. | PHPMailer: SMTP Error: Could not authenticate.
