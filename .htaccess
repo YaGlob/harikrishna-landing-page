@@ -2,5 +2,16 @@
     RewriteEngine On
 
     RewriteRule ^cardiologist-in-chennai/$ cardiologist-in-chennai [R=301,L]
+    RewriteRule ^cardiologist-in-chennai/cardiologist-in-chennai/thank-you/?$ cardiologist-in-chennai/thank-you [R=301,L]
+    RewriteRule ^cardiologist-in-chennai/thank-you/?$ thank-you.php [L]
     RewriteRule ^cardiologist-in-chennai/?$ index.php [L]
+    RewriteRule ^thank-you/?$ thank-you.php [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+    <FilesMatch "\.(php|html?)$">
+        Header set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+        Header set Pragma "no-cache"
+        Header set Expires "0"
+    </FilesMatch>
 </IfModule>

@@ -1,5 +1,10 @@
 <?php
-$pageTitle = 'Dr. Harikrishnan Cardiology | Advanced Cardiac Care';
+header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+header('Pragma: no-cache');
+header('Expires: 0');
+
+$pageTitle = 'Best Cardiologist in Chennai | Expert Heart Specialist';
+include 'includes/site-paths.php';
 include 'includes/header.php';
 ?>
 
@@ -194,34 +199,34 @@ include 'includes/header.php';
                     <span class="eyebrow">Contact Us</span>
                     <h2>Plan Your Visit</h2>
                     <ul class="contact-list">
-                        <li><strong>Address:</strong> 6, Rathnapuri,<br>Koyambedu,<br>Chennai, Tamil Nadu 600107</li>
+                        <li><strong>Address:</strong> 6, Rathnapuri, Koyambedu, Chennai, Tamil Nadu 600107</li>
                         <li><strong>Phone:</strong> <a href="tel:+919840169159">098401 69159</a></li>
                         <li><strong>Monday - Saturday:</strong> 4:30 PM - 7:30 PM</li>
                         <li><strong>Sunday:</strong> Closed</li>
                     </ul>
                     <div class="appointment-map">
-                        <iframe title="Clinic map" src="https://www.google.com/maps?q=6%2C%20Rathnapuri%2C%20Koyambedu%2C%20Chennai%2C%20Tamil%20Nadu%20600107&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        <iframe title="Clinic map" src="https://www.google.com/maps?q=6%2C%20Rathnapuri%2C%20Koyambedu%2C%20Chennai%2C%20Tamil%20Nadu%20600107&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
                     </div>
                 </div>
 
                 <div class="appointment-card fade-in">
                     <span class="eyebrow">Book Appointment</span>
                     <h2>Book Your Cardiology Visit</h2>
-                    <form class="appointment-form" action="contact-mail.php" method="post" novalidate>
+                    <form class="appointment-form" id="appointmentForm" novalidate data-thank-you-url="<?php echo htmlspecialchars($thankYouUrl, ENT_QUOTES, 'UTF-8'); ?>">
                         <div class="form-row">
-                            <label for="name">Name *</label>
+                            <label for="name">Name <span class="required-star" aria-hidden="true">*</span></label>
                             <input type="text" id="name" name="name" minlength="2" maxlength="60" pattern="[A-Za-z .]{2,60}" title="Enter letters and spaces only" autocomplete="name" required>
                         </div>
                         <div class="form-row">
-                            <label for="mobile">Phone Number *</label>
+                            <label for="mobile">Phone Number <span class="required-star" aria-hidden="true">*</span></label>
                             <input type="tel" id="mobile" name="mobile" inputmode="numeric" minlength="10" maxlength="10" pattern="[6-9][0-9]{9}" title="Enter a valid 10-digit phone number" autocomplete="tel" required>
                         </div>
                         <div class="form-row">
-                            <label for="email">Email *</label>
+                            <label for="email">Email <span class="required-star" aria-hidden="true">*</span></label>
                             <input type="email" id="email" name="email" maxlength="120" autocomplete="email" required>
                         </div>
                         <div class="form-row">
-                            <label for="specialty">Specialty *</label>
+                            <label for="specialty">Specialty <span class="required-star" aria-hidden="true">*</span></label>
                             <select id="specialty" name="specialty" required>
                                 <option value="">Choose a specialty</option>
                                 <?php foreach ($services as $service) : ?>
@@ -230,12 +235,13 @@ include 'includes/header.php';
                             </select>
                         </div>
                         <div class="form-row">
-                            <label for="appointment_time">Date &amp; Time *</label>
+                            <label for="appointment_time">Date &amp; Time <span class="required-star" aria-hidden="true">*</span></label>
                             <input type="datetime-local" id="appointment_time" name="appointment_time" required>
                         </div>
-                        <button class="btn btn-primary btn-full" type="submit">Submit</button>
+                        <button class="btn btn-primary btn-full" type="submit" id="appointmentSubmitBtn">Submit</button>
                         <p class="form-note">Your information is used only for appointment coordination.</p>
                     </form>
+                    <!-- form-build: emailjs-v5 -->
                 </div>
             </div>
         </div>
