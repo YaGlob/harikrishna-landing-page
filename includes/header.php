@@ -31,8 +31,16 @@ if (!isset($assetBase)) {
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Consult Dr. Harikrishnan, a leading cardiologist in Chennai, for expert diagnosis and advanced heart treatments including TAVI, angioplasty,cardiac care.">
-    <title><?php echo isset($pageTitle) ? htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8') : 'Best Cardiologist in koyambedu Chennai | Expert Heart Specialist'; ?></title>
+    <?php
+    $resolvedTitle = isset($pageTitle) ? $pageTitle : 'Cardiologist in Chennai | Heart Specialist, Koyambedu';
+    $resolvedDescription = isset($metaDescription) ? $metaDescription : 'Consult Dr. Harikrishnan, interventional cardiologist in Koyambedu, Chennai, for heart checkups, angiogram, angioplasty, pacemaker and TAVI. Book now.';
+    $resolvedOgTitle = isset($ogTitle) ? $ogTitle : $resolvedTitle;
+    $resolvedOgDescription = isset($ogDescription) ? $ogDescription : $resolvedDescription;
+    ?>
+    <meta name="description" content="<?php echo htmlspecialchars($resolvedDescription, ENT_QUOTES, 'UTF-8'); ?>">
+    <title><?php echo htmlspecialchars($resolvedTitle, ENT_QUOTES, 'UTF-8'); ?></title>
+    <meta property="og:title" content="<?php echo htmlspecialchars($resolvedOgTitle, ENT_QUOTES, 'UTF-8'); ?>">
+    <meta property="og:description" content="<?php echo htmlspecialchars($resolvedOgDescription, ENT_QUOTES, 'UTF-8'); ?>">
     <link rel="icon" type="image/png" href="<?php echo htmlspecialchars($assetBase, ENT_QUOTES, 'UTF-8'); ?>assets/images/favicon.png">
     <link rel="apple-touch-icon" href="<?php echo htmlspecialchars($assetBase, ENT_QUOTES, 'UTF-8'); ?>assets/images/favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">

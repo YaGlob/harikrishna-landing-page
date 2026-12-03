@@ -3,7 +3,10 @@ header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
 header('Pragma: no-cache');
 header('Expires: 0');
 
-$pageTitle = 'Best Cardiologist in Chennai | Expert Heart Specialist';
+$pageTitle = 'Cardiologist in Chennai | Heart Specialist, Koyambedu';
+$metaDescription = 'Consult Dr. Harikrishnan, interventional cardiologist in Koyambedu, Chennai, for heart checkups, angiogram, angioplasty, pacemaker and TAVI. Book now.';
+$ogTitle = 'Cardiologist in Chennai | Heart Specialist, Koyambedu';
+$ogDescription = 'Consult Dr. Harikrishnan, interventional cardiologist in Koyambedu, Chennai, for heart checkups, angiogram, angioplasty, pacemaker and TAVI. Book now.';
 include 'includes/site-paths.php';
 include 'includes/header.php';
 ?>
