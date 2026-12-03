@@ -1859,3 +1859,205 @@ a {
         font-size: 30px;
     }
 }
+
+/* Treatments & Services cards. Scoped so other landing sections keep their own cards. */
+#treatments .treatment-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 30px;
+}
+
+#treatments .treatment-grid > * {
+    min-width: 0;
+}
+
+#treatments .treatment-card {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    height: 100%;
+    padding: 30px;
+    border-radius: 15px;
+    background: var(--white);
+    color: inherit;
+    text-decoration: none;
+}
+
+#treatments a.treatment-card {
+    cursor: pointer;
+}
+
+#treatments a.treatment-card:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
+#treatments .treatment-card-overlay,
+#treatments .treatment-card-shape,
+#treatments .treatment-card-header,
+#treatments .treatment-card h3,
+#treatments .treatment-card p {
+    position: relative;
+    z-index: 1;
+}
+
+#treatments .treatment-card-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+#treatments .treatment-card-overlay::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--primary);
+    opacity: 0.8;
+}
+
+#treatments .treatment-card-shape {
+    position: absolute;
+    z-index: 0;
+    right: -56px;
+    bottom: -56px;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--secondary);
+    transition: right 0.4s ease, bottom 0.4s ease;
+}
+
+#treatments .treatment-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+#treatments .treatment-card-icon {
+    position: relative;
+    display: inline-flex;
+    flex: 0 0 53px;
+    align-items: center;
+    justify-content: center;
+    width: 53px;
+    height: 53px;
+}
+
+#treatments .treatment-card-icon::before,
+#treatments .treatment-card-icon::after {
+    content: "";
+    position: absolute;
+    transition: background-color 0.4s ease;
+}
+
+#treatments .treatment-card-icon::before {
+    inset: 0;
+    z-index: 1;
+    border-radius: 50%;
+    background: var(--primary);
+    filter: drop-shadow(0 0 49px rgba(24, 96, 161, 0.14));
+}
+
+#treatments .treatment-card-icon::after {
+    top: 50%;
+    right: -4px;
+    z-index: 0;
+    width: 25px;
+    height: 25px;
+    background: var(--secondary);
+    transform: translateY(-50%) rotate(45deg);
+}
+
+#treatments .treatment-card-icon svg {
+    position: relative;
+    z-index: 2;
+    width: 35px;
+    height: 35px;
+    fill: none;
+    stroke: var(--white);
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+#treatments .treatment-card-index {
+    color: var(--secondary);
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.5;
+    -webkit-text-stroke: 1px var(--white);
+}
+
+#treatments .treatment-card h3 {
+    margin: 15px 0 5px;
+    color: var(--text);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-transform: capitalize;
+    transition: color 0.4s ease;
+}
+
+#treatments .treatment-card p {
+    margin: 0;
+    padding-top: 10px;
+    padding-bottom: 20px;
+    color: var(--muted);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.6;
+    transition: color 0.4s ease;
+}
+
+#treatments .treatment-card:hover .treatment-card-overlay,
+#treatments .treatment-card:focus-within .treatment-card-overlay {
+    opacity: 1;
+}
+
+#treatments .treatment-card:hover .treatment-card-shape,
+#treatments .treatment-card:focus-within .treatment-card-shape {
+    right: -20px;
+    bottom: -20px;
+}
+
+#treatments .treatment-card:hover .treatment-card-icon::before,
+#treatments .treatment-card:focus-within .treatment-card-icon::before {
+    background: var(--secondary);
+}
+
+#treatments .treatment-card:hover .treatment-card-icon::after,
+#treatments .treatment-card:focus-within .treatment-card-icon::after {
+    background: var(--white);
+}
+
+#treatments .treatment-card:hover h3,
+#treatments .treatment-card:hover p,
+#treatments .treatment-card:focus-within h3,
+#treatments .treatment-card:focus-within p {
+    color: var(--white);
+}
+
+@media (max-width: 1199px) {
+    #treatments .treatment-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 767px) {
+    #treatments .treatment-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 575px) {
+    #treatments .treatment-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #treatments .treatment-card {
+        padding: 24px;
+    }
+}

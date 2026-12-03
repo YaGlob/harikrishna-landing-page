@@ -38,7 +38,7 @@ if (!isset($assetBase)) {
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="<?php echo htmlspecialchars($assetBase, ENT_QUOTES, 'UTF-8'); ?>assets/css/style.css?v=12">
+    <link rel="stylesheet" href="<?php echo htmlspecialchars($assetBase, ENT_QUOTES, 'UTF-8'); ?>assets/css/style.css?v=13">
 </head>
 <body>
     <!-- Google Tag Manager (noscript) -->
@@ -48,7 +48,7 @@ if (!isset($assetBase)) {
 
     <header class="site-header" id="siteHeader">
         <div class="container header-inner">
-            <a class="brand" href="<?php echo htmlspecialchars(($landingUrl ?? 'cardiologist-in-chennai') . '#home', ENT_QUOTES, 'UTF-8'); ?>" aria-label="Dr. Harikrishnan Cardiology home">
+            <a class="brand" href="https://drharikrishnancardio.com/" aria-label="Dr. Harikrishnan Cardiology home">
                 <img src="<?php echo htmlspecialchars($assetBase, ENT_QUOTES, 'UTF-8'); ?>assets/images/logo.png" alt="Dr. Harikrishnan Cardiology logo">
             </a>
 
